@@ -1,40 +1,30 @@
-# SurveillanceFacture
+## SurveillanceFacture
 
-> Enterprise-grade Fiscal Data Reconciliation Engine
-> Arquitetura distribuída em microsserviços focada no processamento, validação e auditoria fiscal de alta volumetria (XMLs de NF-e vs. JSONs de ERP).
+Conciliação fiscal que compara notas fiscais eletrônicas (XML de NF-e/NFC-e) com as movimentações do ERP (JSON) e mostra onde eles não batem.
 
----
+Projeto acadêmico desenvolvido por uma equipe de 5 pessoas para atender a uma demanda da **Certacon Soluções Tributárias**, usando dados da rede fictícia Rede Bom Preço (3 lojas).
 
-## Sobre a Organização
+## O que o sistema faz
 
-A SurveillanceFacture é uma solução de engenharia desenvolvida para responder aos desafios reais de conciliação e conformidade tributária no contexto das operações da Certacon. O ecossistema foi projetado com rigor de engenharia de software para otimizar o processamento de dados fiscais heterogêneos, garantindo auditabilidade, resiliência e alta performance.
+- Recebe os arquivos XML e os dados do ERP
+- Aponta divergências de quantidade, valor unitário, NCM, CFOP, unidade de medida e código do produto
+- Calcula o impacto de cada divergência e classifica por gravidade
+- Gera explicações com IA, com texto padrão quando a IA não está disponível
+- Apresenta painel, diagnóstico e acompanhamento das divergências
 
----
+## Repositórios
 
-## Estágio do Projeto
+| Repositório | Conteúdo | Tecnologias |
+|---|---|---|
+| [Back-Surveillance](https://github.com/SurveillanceFacture/Back-Surveillance) | API e motor de conciliação | C#, ASP.NET Core, EF Core, SQL Server |
+| [Front-Surveilance](https://github.com/SurveillanceFacture/Front-Surveilance) | Interface web | Next.js, React, TypeScript |
 
-### Concluído
-* **Product Discovery:** Mapeamento de personas, mapa de empatia e priorização de escopo através da Matriz MoSCoW.
-* **Inicialização do Ecossistema:** Criação da organização no GitHub e estruturação da presença institucional do projeto.
+## Arquitetura
 
-### Em Andamento
-* **Engenharia de Requisitos (IEEE 830):** Formalização da documentação técnica (SRS Light) com identificadores únicos para requisitos funcionais, não funcionais e regras de negócio.
-* **Estruturação de Governança:** Configuração do backlog no Jira, integração com o GitHub e definição de regras de fluxo de trabalho (Git Flow, Branch Protection Rules e Conventional Commits).
+Front-end em Next.js consumindo uma API monolítica em ASP.NET Core, com SQL Server, autenticação JWT e limite de requisições.
 
-### Planejado (Roadmap)
-* **Modelagem UML:** Diagramação completa de Casos de Uso, Sequência e Arquitetura de Componentes.
-* **Desenvolvimento da Arquitetura em Microsserviços:** Construção do ecossistema principal utilizando .NET / C#.
-* **API Gateway & Rate Limiting:** Implementação da camada de entrada para controle de tráfego, limites de taxa e autenticação.
-* **Automação de CI/CD:** Pipelines no GitHub Actions para automação de testes, build e verificação contínua de qualidade de código.
+## Como trabalhamos
 
----
-
-## Padrões de Qualidade & Git Flow
-
-* **Branching Model:** Branch main protegida, com desenvolvimento isolado em branches de feature/ e fix/.
-* **Code Review:** Pull Requests condicionados à aprovação da equipe e verificação de integridade.
-* **Commits:** Padronização rigorosa via Conventional Commits.
-
----
-
-Desenvolvido com foco em alta performance, governança e arquitetura de software corporativa.
+- Scrum, com o backlog no Jira
+- Git Flow, com revisão por pull requests
+- Integração e deploy com GitHub Actions; API e banco na Azure
